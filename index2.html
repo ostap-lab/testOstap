@@ -127,39 +127,58 @@ button.upgrade:hover {
     </button>
 
     <p id="message"></p>
+    <p>Автокликер: 50 очков</p>
+<button onclick="autoclick()">Купить автокликер</button>
 </div>
 
 <script>
 let score = Number(localStorage.getItem("score")) || 0;
 let power = Number(localStorage.getItem("power")) || 1;
+let auto = Number(localStorage.getItem("auto")) || 0;
 
 document.getElementById("score").innerHTML = score;
 
 function save() {
     localStorage.setItem("score", score);
     localStorage.setItem("power", power);
+    localStorage.setItem("auto", auto);
 }
 
 function clicker() {
     score += power;
-    document.getElementById("score").innerHTML = score;
-    save();
+    update();
 }
 
 function upgrade() {
     if (score >= 50) {
         score -= 50;
-        power += 1;
-
-        document.getElementById("score").innerHTML = score;
-
-        save();
+        power++;
+        update();
     } else {
         alert("Мало очков!");
     }
 }
-</script>
 
+function autoclick() {
+    if (score >= 200) {
+        score -= 200;
+        auto++;
+        update();
+    } else {
+        alert("Нужно 200 очков!");
+    }
+}
+
+function update() {
+    document.getElementById("score").innerHTML = score;
+    save();
+}
+
+setInterval(function() {
+    score += auto;
+    update();
+}, 1000);
+</script>
 
 </body>
 </html>
