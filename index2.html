@@ -130,38 +130,33 @@ button.upgrade:hover {
 </div>
 
 <script>
-let score = 0;
-let power = 1;
-let level = 1;
-let price = 50;
+let score = Number(localStorage.getItem("score")) || 0;
+let power = Number(localStorage.getItem("power")) || 1;
+
+document.getElementById("score").innerHTML = score;
+
+function save() {
+    localStorage.setItem("score", score);
+    localStorage.setItem("power", power);
+}
 
 function clicker() {
     score += power;
-    update();
+    document.getElementById("score").innerHTML = score;
+    save();
 }
 
 function upgrade() {
-    if (score >= price) {
-        score -= price;
+    if (score >= 50) {
+        score -= 50;
         power += 1;
-        level += 1;
-        price = Math.floor(price * 1.7);
 
-        document.getElementById("message").innerHTML =
-        "🚀  Улучшение куплено!";
+        document.getElementById("score").innerHTML = score;
+
+        save();
     } else {
-        document.getElementById("message").innerHTML =
-        "❌ Не хватает очков!";
+        alert("Мало очков!");
     }
-
-    update();
-}
-
-function update() {
-    document.getElementById("score").innerHTML = score;
-    document.getElementById("power").innerHTML = power;
-    document.getElementById("level").innerHTML = level;
-    document.getElementById("price").innerHTML = price;
 }
 </script>
 
