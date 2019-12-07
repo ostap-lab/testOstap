@@ -4,21 +4,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>КЛИКЕР</title>
-    <style>
-        body {
-            background: black;
-            color: white;
-            text-align: center;
-            font-family: Arial;
-        }
-        button {
-            background: lime;
-            padding: 20px;
-            font-size: 25px;
-            border: none;
-            border-radius: 10px;
-        }
-    </style>
+   <style>
+body {
+    background: black;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+    overflow: hidden;
+}
+
+/* Звёздный фон */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#aaa 2px, transparent 2px),
+        radial-gradient(white 1px, transparent 1px);
+    background-size: 60px 60px, 100px 100px, 150px 150px;
+    animation: stars 30s linear infinite;
+}
+
+body::after {
+    opacity: 0.5;
+    animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes stars {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-200px);
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+button {
+    background: lime;
+    padding: 20px;
+    font-size: 25px;
+    border: none;
+    border-radius: 10px;
+}
+</style>
+        
     
 </head>
 <body>
