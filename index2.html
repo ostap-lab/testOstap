@@ -6,81 +6,165 @@
     <title>КЛИКЕР</title>
    <style>
 body {
-    background: black;
+    background: #050510;
     color: white;
-    text-align: center;
     font-family: Arial;
-    overflow: hidden;
+    text-align: center;
+    margin: 0;
+    overflow-x: hidden;
 }
 
-/* Звёздный фон */
-body::before,
-body::after {
+/* Звезды */
+body::before {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 200%;
-    height: 200%;
-    pointer-events: none;
+    inset: 0;
     z-index: -1;
     background-image:
         radial-gradient(white 1px, transparent 1px),
-        radial-gradient(#aaa 2px, transparent 2px),
-        radial-gradient(white 1px, transparent 1px);
-    background-size: 60px 60px, 100px 100px, 150px 150px;
+        radial-gradient(#aaa 2px, transparent 2px);
+    background-size: 50px 50px, 100px 100px;
     animation: stars 30s linear infinite;
 }
 
-body::after {
-    opacity: 0.5;
-    animation: twinkle 3s ease-in-out infinite alternate;
-}
-
 @keyframes stars {
-    from {
-        transform: translateY(0);
-    }
-    to {
-        transform: translateY(-200px);
-    }
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 0 300px, 100px 200px; }
 }
 
-@keyframes twinkle {
-    from {
-        opacity: 0.2;
-    }
-    to {
-        opacity: 1;
-    }
+h1 {
+    color: #8b5cf6;
+    font-size: 35px;
+    margin-top: 30px;
+    text-shadow: 0 0 20px purple;
 }
 
-button {
-    background: lime;
-    padding: 20px;
-    font-size: 25px;
+#score {
+    font-size: 35px;
+    color: #00ffcc;
+    font-weight: bold;
+}
+
+#clicker {
+    font-size: 110px;
+    background: transparent;
     border: none;
-    border-radius: 10px;
+    cursor: pointer;
+    margin: 25px;
+    transition: 0.15s;
+    filter: drop-shadow(0 0 20px purple);
+}
+
+#clicker:hover {
+    transform: scale(1.1);
+}
+
+#clicker:active {
+    transform: scale(0.85);
+}
+
+.shop {
+    background: #15152c;
+    border: 1px solid #5b4baf;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px auto;
+    width: 280px;
+    box-shadow: 0 0 20px #332266;
+}
+
+button.upgrade {
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+
+button.upgrade:hover {
+    filter: brightness(1.3);
+}
+
+#level {
+    color: #ffd700;
+    font-size: 22px;
+}
+
+#message {
+    color: #00ffcc;
+    height: 25px;
 }
 </style>
-        
-    
 </head>
+
 <body>
-    <h1>МОЙ КЛИКЕР</h1>
-    <h2>Очки: <span id="score">0</span></h2>
-    <button onclick="clicker()">КЛИК!</button>
-    <div style="text-align: center;margin-top: 150px;">
-        <img src="https://avatars.mds.yandex.net/i?id=466d960e509f4a4d9526f2fb0c3aff37_l-5508813-images-thumbs&n=13"width="500">
-    </div>
-    <script>
-        let score = 0;
-        
-        function clicker(){
-            score = score +1;
-            document.getElementById("score").innerHTML = score;
-        }
-    </script>
-    
+
+<h1>🌌  КОСМИЧЕСКИЙ КЛИКЕР</h1>
+
+<p>Твои космические очки:</p>
+<div id="score">0</div>
+
+<button id="clicker" onclick="clicker()">
+🚀 
+</button>
+
+<p>За клик: <span id="power">1</span></p>
+
+<div class="shop">
+    <h2>🛒  МАГАЗИН</h2>
+
+    <p>Улучшение клика</p>
+    <p>Уровень: <span id="level">1</span></p>
+
+    <p>Цена: <span id="price">50</span> очков</p>
+
+    <button class="upgrade" onclick="upgrade()">
+        ⚡ Купить улучшение
+    </button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+let score = 0;
+let power = 1;
+let level = 1;
+let price = 50;
+
+function clicker() {
+    score += power;
+    update();
+}
+
+function upgrade() {
+    if (score >= price) {
+        score -= price;
+        power += 1;
+        level += 1;
+        price = Math.floor(price * 1.7);
+
+        document.getElementById("message").innerHTML =
+        "🚀  Улучшение куплено!";
+    } else {
+        document.getElementById("message").innerHTML =
+        "❌ Не хватает очков!";
+    }
+
+    update();
+}
+
+function update() {
+    document.getElementById("score").innerHTML = score;
+    document.getElementById("power").innerHTML = power;
+    document.getElementById("level").innerHTML = level;
+    document.getElementById("price").innerHTML = price;
+}
+</script>
+
+
 </body>
 </html>
