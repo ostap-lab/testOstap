@@ -351,7 +351,8 @@
     <p>За клик: <span id="power">1</span></p>
 
     <div class="shop">
-18:13
+        <p id="scinName">🚀 Ракета</p>
+
 <h2>🛒   МАГАЗИН</h2>
 
         <p>Улучшение клика</p>
@@ -560,6 +561,28 @@ setTimeout(function ufoLoop() {
     setTimeout(() => ufo.remove(), 15000);
     setTimeout(ufoLoop, 30000 + Math.random() * 30000);
 }, 15000);
+// ===== Скины кликера по уровням =====
+const SKINS = [
+    { emoji: "🚀  ",  name: "Ракета",        до: 5  },
+    { emoji: "🛰️  ", name: "Спутник",       до: 10 },
+    { emoji: "🛸  ",  name: "НЛО",           до: 15 },
+    { emoji: "🌌  ",  name: "Галактика",     до: 20 },
+    { emoji: "☄️  ",  name: "Комета",        до: 30 },
+    { emoji: "🌟  ",  name: "Звезда",        до: 50 },
+    { emoji: "💫  ",  name: "Пульсар",       до: 75 },
+    { emoji: "🪐  ",  name: "Повелитель планет", до: 100 },
+    { emoji: "👾  ",  name: "Космический бог"   } // дальше — максимум
+];
+
+function currentSkin() {
+    for (const s of SKINS) {
+        if (level <= s.до) return s;
+    }
+    return SKINS[SKINS.length - 1];
+}
+const skin = currentSkin();
+document.getElementById("skinName").innerHTML = skin.emoji + " " + skin.name;
+
     </script>
 
 </body>
