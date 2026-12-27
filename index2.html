@@ -243,9 +243,95 @@
     0%, 100% { opacity: 1; box-shadow: 0 0 10px #ff5555; }
     50%      { opacity: 0.2; box-shadow: 0 0 2px #ff5555; }
 }
+/* ===== Падающие звёзды ===== */
+.shooting-star {
+    position: fixed;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    border-radius: 2px;
+    z-index: -1;
+    opacity: 0;
+    animation: shoot 1.5s linear;
+}
+
+@keyframes shoot {
+    0%   { opacity: 0; transform: translateX(0) rotate(-25deg); }
+    10%  { opacity: 1; }
+    100% { opacity: 0; transform: translateX(60vw) translateY(35vh) rotate(-25deg); }
+}
+
+/* ===== Планета с кольцом ===== */
+.planet {
+    position: fixed;
+    top: 8vh;
+    left: -90px;
+    width: 140px;
+    height: 140px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #e8a04c, #7a3d1a 60%, #2a150a);
+    box-shadow: inset -18px -12px 30px #000000aa, 0 0 40px #e8a04c22;
+    animation: planet-drift 120s ease-in-out infinite alternate;
+}
+
+/* кольцо планеты */
+.planet::after {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 55px;
+    width: 196px;
+    height: 34px;
+    border: 2px solid #c9b06a55;
+    border-radius: 50%;
+    transform: rotate(-18deg);
+    border-top-color: transparent; /* кольцо уходит за планету сверху */
+}
+
+@keyframes planet-drift {
+    from { transform: translateY(0); }
+    to   { transform: translateY(25px); }
+}
+
+/* ===== Туманность ===== */
+.nebula {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 300px 180px at 85% 15%, #7c3aed18, transparent 70%),
+        radial-gradient(ellipse 400px 250px at 10% 70%, #2563eb15, transparent 70%),
+        radial-gradient(ellipse 250px 200px at 60% 90%, #00ffcc10, transparent 70%);
+    animation: nebula-pulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes nebula-pulse {
+    from { opacity: 0.7; }
+    to   { opacity: 1; }
+}
+
+/* ===== НЛО ===== */
+.ufo {
+    position: fixed;
+    top: 15vh;
+    font-size: 42px;
+    z-index: -1;
+    filter: drop-shadow(0 0 12px #00ffcc);
+    animation: ufo-fly 14s linear forwards;
+}
+
+@keyframes ufo-fly {
+    from { transform: translateX(-70px) rotate(8deg); }
+    to   { transform: translateX(110vw) rotate(-8deg); }
+}
     </style>
 </head>
 <body>
+    <div class="nebula"></div>
+<div class="planet"></div>
+
     <div class="station">
         <div class="panel left"></div>
         <div class="core"></div>
@@ -455,6 +541,25 @@ pop.className = "pop";
         }
 
         update();
+        // ===== Падающие звёзды =====
+setInterval(() => {
+    const star = document.createElement("span");
+    star.className = "shooting-star";
+    star.style.top = (Math.random() * 50) + "vh";
+    star.style.left = (Math.random() * 40) + "vw";
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 1600);
+}, 4000);
+
+// ===== НЛО: раз в 30–60 секунд =====
+setTimeout(function ufoLoop() {
+    const ufo = document.createElement("span");
+    ufo.className = "ufo";
+    ufo.innerHTML = "🛸  ";
+    document.body.appendChild(ufo);
+    setTimeout(() => ufo.remove(), 15000);
+    setTimeout(ufoLoop, 30000 + Math.random() * 30000);
+}, 15000);
     </script>
 
 </body>
