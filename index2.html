@@ -4,181 +4,345 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>КЛИКЕР</title>
-   <style>
-body {
-    background: #050510;
-    color: white;
-    font-family: Arial;
-    text-align: center;
-    margin: 0;
-    overflow-x: hidden;
-}
+   
+<style>
+        body {
+            background: #050510;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            margin: 0;
+            overflow-x: hidden;
+        }
 
-/* Звезды */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background-image:
-        radial-gradient(white 1px, transparent 1px),
-        radial-gradient(#aaa 2px, transparent 2px);
-    background-size: 50px 50px, 100px 100px;
-    animation: stars 30s linear infinite;
-}
+        /* Звезды */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                radial-gradient(white 1px, transparent 1px),
+                radial-gradient(#aaa 2px, transparent 2px);
+            background-size: 50px 50px, 100px 100px;
+            animation: stars 30s linear infinite;
+        }
 
-@keyframes stars {
-    from { background-position: 0 0, 0 0; }
-    to { background-position: 0 300px, 100px 200px; }
-}
+        @keyframes stars {
+            from { background-position: 0 0, 0 0; }
+            to   { background-position: 0 300px, 100px 200px; }
+        }
 
-h1 {
-    color: #8b5cf6;
-    font-size: 35px;
-    margin-top: 30px;
-    text-shadow: 0 0 20px purple;
-}
+        h1 {
+            color: #8b5cf6;
+            font-size: 35px;
+            margin-top: 30px;
+            text-shadow: 0 0 20px purple;
+        }
 
-#score {
-    font-size: 35px;
-    color: #00ffcc;
-    font-weight: bold;
-}
+        #score {
+            font-size: 35px;
+            color: #00ffcc;
+            font-weight: bold;
+        }
 
-#clicker {
-    font-size: 110px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    margin: 25px;
-    transition: 0.15s;
-    filter: drop-shadow(0 0 20px purple);
-}
+        #clicker {
+            font-size: 110px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            margin: 25px;
+            transition: 0.15s;
+            filter: drop-shadow(0 0 20px purple);
+        }
 
-#clicker:hover {
-    transform: scale(1.1);
-}
+        #clicker:hover  { transform: scale(1.1); }
+        #clicker:active { transform: scale(0.85); }
 
-#clicker:active {
-    transform: scale(0.85);
-}
+        .shop {
+            background: #15152c;
+            border: 1px solid #5b4baf;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px auto;
+            width: 280px;
+            box-shadow: 0 0 20px #332266;
+        }
 
-.shop {
-    background: #15152c;
-    border: 1px solid #5b4baf;
-    border-radius: 20px;
-    padding: 20px;
-    margin: 20px auto;
-    width: 280px;
-    box-shadow: 0 0 20px #332266;
-}
+        button.upgrade {
+            background: linear-gradient(90deg, #7c3aed, #2563eb);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
 
-button.upgrade {
-    background: linear-gradient(90deg, #7c3aed, #2563eb);
-    color: white;
-    border: none;
-    padding: 15px;
-    border-radius: 12px;
-    font-size: 18px;
-    cursor: pointer;
-    width: 100%;
-    margin-top: 10px;
-}
+        button.upgrade:hover { filter: brightness(1.3); }
+        button.upgrade:disabled { filter: grayscale(1); opacity: 0.5; cursor: default; }
 
-button.upgrade:hover {
-    filter: brightness(1.3);
-}
+        button.reset {
+            background: transparent;
+            border: 1px solid #ff5555;
+            color: #ff8888;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
 
-#level {
-    color: #ffd700;
-    font-size: 22px;
-}
+        button.reset:hover { background: #ff555533; }
 
-#message {
-    color: #00ffcc;
-    height: 25px;
-}
-</style>
+        #level   { color: #ffd700; font-size: 22px; }
+
+        #message {
+            color: #00ffcc;
+            height: 25px;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        /* всплывающие +N над ракетой */
+        .pop {
+            position: fixed;
+            font-size: 24px;
+            font-weight: bold;
+            color: #00ffcc;
+            pointer-events: none;
+            animation: rise 1s ease-out forwards;
+        }
+
+        @keyframes rise {
+            from { opacity: 1; transform: translateY(0); }
+            to   { opacity: 0; transform: translateY(-80px); }
+        }
+
+        /* золотая комета */
+        .comet {
+            position: fixed;
+            font-size: 34px;
+            cursor: pointer;
+            z-index: 10;
+            filter: drop-shadow(0 0 12px gold);
+            animation: fly 6s linear forwards;
+        }
+
+        @keyframes fly {
+            from { transform: translateX(-60px) rotate(-20deg); }
+            to   { transform: translateX(110vw) rotate(-20deg); }
+        }
+    </style>
 </head>
-
 <body>
 
-<h1>🌌  КОСМИЧЕСКИЙ КЛИКЕР</h1>
+    <h1>🚀   КОСМИЧЕСКИЙ КЛИКЕР</h1>
 
-<p>Твои космические очки:</p>
-<div id="score">0</div>
+    <p>Твои космические очки:</p>
+    <div id="score">0</div>
 
-<button id="clicker" onclick="clicker()">
-🚀 
-</button>
-
-<p>За клик: <span id="power">1</span></p>
-
-<div class="shop">
-    <h2>🛒  МАГАЗИН</h2>
-
-    <p>Улучшение клика</p>
-    <p>Уровень: <span id="level">1</span></p>
-
-    <p>Цена: <span id="price">50</span> очков</p>
-
-    <button class="upgrade" onclick="upgrade()">
-        ⚡ Купить улучшение
+    <button id="clicker" onclick="clicker(event)">
+        🚀  
     </button>
 
-    <p id="message"></p>
-    <p>Автокликер: 50 очков</p>
-<button onclick="autoclick()">Купить автокликер</button>
-</div>
+    <p>За клик: <span id="power">1</span></p>
 
-<script>
-let score = Number(localStorage.getItem("score")) || 0;
-let power = Number(localStorage.getItem("power")) || 1;
-let auto = Number(localStorage.getItem("auto")) || 0;
+    <div class="shop">
+18:13
+<h2>🛒   МАГАЗИН</h2>
 
-document.getElementById("score").innerHTML = score;
+        <p>Улучшение клика</p>
+        <p>Уровень: <span id="level">1</span></p>
+        <p>Цена: <span id="price">50</span> очков</p>
+        <button class="upgrade" id="btnUpgrade" onclick="upgrade()">
+            ⚡   Купить улучшение
+        </button>
 
-function save() {
-    localStorage.setItem("score", score);
-    localStorage.setItem("power", power);
-    localStorage.setItem("auto", auto);
-}
+        <p>Автокликер: <span id="autoCount">0</span> шт.
+            (+<span id="autoIncome">0</span> очков в секунду)</p>
+        <p>Цена: <span id="autoPrice">100</span> очков</p>
+        <button class="upgrade" id="btnAuto" onclick="buyAuto()">
+            🤖   Купить автокликер
+        </button>
 
-function clicker() {
-    score += power;
-    update();
-}
+        <p id="message"></p>
 
-function upgrade() {
-    if (score >= 50) {
-        score -= 50;
-        power++;
+        <button class="reset" onclick="resetGame()">🗑 Сбросить прогресс</button>
+    </div>
+
+    <script>
+        // ===== Загрузка сохранения =====
+        let score = Number(localStorage.getItem("score")) || 0;
+        let power = Number(localStorage.getItem("power")) || 1;
+        let level = Number(localStorage.getItem("level")) || 1;
+        let auto  = Number(localStorage.getItem("auto"))  || 0;
+        let lastSeen = Number(localStorage.getItem("lastSeen")) || Date.now();
+
+        // ===== Экономика =====
+        const POWER_BASE = 50;    // базовая цена улучшения клика
+        const AUTO_BASE  = 100;   // базовая цена автокликера
+        const GROWTH     = 1.5;   // рост цены за каждую покупку
+
+        const powerPrice = () => Math.floor(POWER_BASE * Math.pow(GROWTH, level - 1));
+        const autoPrice  = () => Math.floor(AUTO_BASE  * Math.pow(GROWTH, auto));
+
+        // ===== Сохранение =====
+        function save() {
+            localStorage.setItem("score", score);
+            localStorage.setItem("power", power);
+            localStorage.setItem("level", level);
+            localStorage.setItem("auto",  auto);
+            localStorage.setItem("lastSeen", Date.now());
+        }
+
+        // ===== Обновление экрана =====
+        function update() {
+            document.getElementById("score").innerHTML      = score;
+            document.getElementById("power").innerHTML      = power;
+            document.getElementById("level").innerHTML      = level;
+            document.getElementById("price").innerHTML      = powerPrice();
+            document.getElementById("autoCount").innerHTML  = auto;
+            document.getElementById("autoIncome").innerHTML = auto;
+            document.getElementById("autoPrice").innerHTML  = autoPrice();
+
+            // кнопки серые, если не хватает очков
+            document.getElementById("btnUpgrade").disabled = score < powerPrice();
+            document.getElementById("btnAuto").disabled    = score < autoPrice();
+            save();
+        }
+
+        // ===== Сообщения вместо alert =====
+        function showMsg(text) {
+            const el = document.getElementById("message");
+            el.innerHTML = text;
+            el.style.opacity = 1;
+            clearTimeout(showMsg.timer);
+            showMsg.timer = setTimeout(() => el.style.opacity = 0, 2000);
+        }
+
+        // ===== Звук =====
+        let audioCtx = null;
+
+        function playSound(freq, dur) {
+            if (!audioCtx) audioCtx = new AudioContext();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+
+            const osc  = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "square";               // ретро-звук, как в старых аркадах
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + dur);
+        }
+
+        // ===== Клик =====
+        function clicker(e) {
+            score += power;
+            playSound(400 + power * 50, 0.08);
+            update();
+
+            // всплывающий +power в месте клика
+            const pop = document.createElement("span");
+
+pop.className = "pop";
+            pop.innerHTML = "+" + power;
+            pop.style.left = (e.clientX - 10) + "px";
+            pop.style.top  = (e.clientY - 30) + "px";
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 1000);
+        }
+
+        // ===== Покупки =====
+        function upgrade() {
+            const cost = powerPrice();
+            if (score >= cost) {
+                score -= cost;
+                power++;
+                level++;
+                playSound(800, 0.3);
+                update();
+                showMsg("⚡   Клик усилен! Теперь +" + power + " за клик");
+            } else {
+                showMsg("Мало очков! Нужно ещё " + (cost - score));
+            }
+        }
+
+        function buyAuto() {
+            const cost = autoPrice();
+            if (score >= cost) {
+                score -= cost;
+                auto++;
+                playSound(900, 0.3);
+                update();
+                showMsg("🤖   Автокликер куплен! +" + auto + " очков в секунду");
+            } else {
+                showMsg("Мало очков! Нужно ещё " + (cost - score));
+            }
+        }
+
+        function resetGame() {
+            if (confirm("Точно сбросить весь прогресс?")) {
+                score = 0; power = 1; level = 1; auto = 0;
+                update();
+                showMsg("Прогресс сброшен");
+            }
+        }
+
+        // ===== Автокликеры капают каждую секунду =====
+        setInterval(() => {
+            if (auto > 0) {
+                score += auto;
+                update();
+            }
+        }, 1000);
+
+        // ===== Золотая комета =====
+        function spawnComet() {
+            const comet = document.createElement("span");
+            comet.className = "comet";
+            comet.innerHTML = "☄️  ";
+            comet.style.top = (10 + Math.random() * 60) + "vh";
+
+            // нажал на комету — получил бонус
+            comet.onclick = () => {
+                const bonus = Math.max(25, Math.floor(score * 0.1));
+                score += bonus;
+                playSound(1200, 0.4);
+                update();
+                showMsg("☄️   Комета поймана! +" + bonus);
+                comet.remove();
+            };
+
+            document.body.appendChild(comet);
+            setTimeout(() => comet.remove(), 6000); // улетела — пропала
+        }
+        // комета появляется раз в 20–40 секунд
+        setTimeout(function loop() {
+            spawnComet();
+            setTimeout(loop, 20000 + Math.random() * 20000);
+        }, 10000);
+
+        // ===== Офлайн-доход: пока страницы не было, автокликеры работали =====
+        const awaySeconds = Math.floor((Date.now() - lastSeen) / 1000);
+        if (awaySeconds > 5 && auto > 0) {
+            // считаем максимум 8 часов, чтобы не ломать экономику
+            const earned = Math.min(awaySeconds, 28800) * auto;
+            if (earned > 0) {
+                score += earned;
+                setTimeout(() => showMsg("🤖   Пока вас не было, автокликеры заработали " + earned), 500);
+            }
+        }
+
         update();
-    } else {
-        alert("Мало очков!");
-    }
-}
-
-function autoclick() {
-    if (score >= 50) {
-        score -= 50;
-        auto++;
-        update();
-    } else {
-        alert("Нужно 50 очков!");
-    }
-}
-
-function update() {
-    document.getElementById("score").innerHTML = score;
-    save();
-}
-
-setInterval(function() {
-    score += auto;
-    update();
-}, 1000);
-</script>
+    </script>
 
 </body>
 </html>
