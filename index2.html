@@ -136,9 +136,122 @@
             from { transform: translateX(-60px) rotate(-20deg); }
             to   { transform: translateX(110vw) rotate(-20deg); }
         }
+        /* ===== Космическая станция ===== */
+.station {
+    position: fixed;
+    bottom: 20px;
+    right: -30px;
+    width: 300px;
+    height: 170px;
+    z-index: -1;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 30px #332266);
+    animation: drift 60s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+    from { transform: translateY(0) rotate(-3deg); }
+    to   { transform: translateY(-35px) rotate(3deg); }
+}
+
+/* центральный модуль */
+.core {
+    position: absolute;
+    left: 90px;
+    top: 55px;
+    width: 120px;
+    height: 44px;
+    background: linear-gradient(180deg, #3a3a55, #1a1a2e);
+    border: 1px solid #5b4baf;
+    border-radius: 8px;
+    box-shadow: inset 0 0 15px #00000088;
+}
+
+/* иллюминаторы — светящиеся окошки */
+.core::after {
+    content: "";
+    position: absolute;
+    inset: 14px 18px;
+    background:
+        radial-gradient(circle 4px, #ffd700 2px, transparent 3px),
+        radial-gradient(circle 4px, #ffd700 2px, transparent 3px),
+        radial-gradient(circle 4px, #00ffcc 2px, transparent 3px);
+    background-size: 30px 16px, 30px 16px, 30px 16px;
+    background-position: 8px 0, 48px 0, 88px 0;
+    background-repeat: no-repeat;
+    animation: blink 2.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+}
+
+/* солнечные панели */
+.panel {
+    position: absolute;
+    top: 62px;
+    width: 85px;
+    height: 30px;
+    background: linear-gradient(90deg, #1a3a8a 2px, #2563eb 2px, #2563eb 14px, #1a3a8a 14px);
+    background-size: 16px 100%;
+    border: 1px solid #5b4baf;
+    border-radius: 3px;
+    box-shadow: 0 0 12px #2563eb55;
+}
+
+.panel.left  { left: 5px; }
+.panel.right { right: 5px; }
+
+/* стыковочные фермы между панелями и модулем */
+.panel::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    width: 15px;
+    height: 4px;
+    background: #5b4baf;
+}
+
+.panel.left::before  { right: -15px; }
+.panel.right::before { left: -15px; }
+
+/* антенна с маячком */
+.antenna {
+    position: absolute;
+    left: 148px;
+    top: 20px;
+    width: 2px;
+    height: 35px;
+    background: #5b4baf;
+}
+
+.antenna::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff5555;
+    box-shadow: 0 0 10px #ff5555;
+    animation: beacon 1.5s ease-in-out infinite;
+}
+
+@keyframes beacon {
+    0%, 100% { opacity: 1; box-shadow: 0 0 10px #ff5555; }
+    50%      { opacity: 0.2; box-shadow: 0 0 2px #ff5555; }
+}
     </style>
 </head>
 <body>
+    <div class="station">
+        <div class="panel left"></div>
+        <div class="core"></div>
+        <div class="panel right"></div>
+        <div class="antenna"></div>
+    </div>
 
     <h1>🚀   КОСМИЧЕСКИЙ КЛИКЕР</h1>
 
